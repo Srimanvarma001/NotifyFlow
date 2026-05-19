@@ -1,0 +1,19 @@
+{
+  "name": "@notifyflow/dlq-monitor",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "ts-node-dev --respawn src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@notifyflow/kafka": "*",
+    "@notifyflow/types": "*",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "ts-node-dev": "^2.0.0"
+  }
+}

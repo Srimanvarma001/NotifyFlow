@@ -1,0 +1,29 @@
+{
+  "name": "@notifyflow/api-gateway",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "ts-node-dev --respawn src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "zod": "^3.22.0",
+    "jsonwebtoken": "^9.0.0",
+    "ioredis": "^5.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.0",
+    "uuid": "^9.0.0",
+    "@notifyflow/types": "*",
+    "@notifyflow/db": "*",
+    "@notifyflow/kafka": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/express": "^4.17.0",
+    "@types/node": "^20.0.0",
+    "@types/jsonwebtoken": "^9.0.0",
+    "@types/uuid": "^9.0.0",
+    "ts-node-dev": "^2.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+config:
+  target: "http://localhost:3001"
+  phases:
+    - duration: 60
+      arrivalRate: 10
+      name: "Ramp up"
+    - duration: 60
+      arrivalRate: 50
+      name: "Peak load"
+  defaults:
+    headers:
+      Authorization: "Bearer your_test_token"
+      Content-Type: "application/json"
+
+scenarios:
+  - name: "Trigger in-app notification"
+    flow:
+      - post:
+          url: "/notify"
+          json:
+            channel: "inapp"
+            idempotencyKey: "{{ $randomNumber() }}"
+            data:
+              title: "Load test notif"
+              body: "Testing at scale"

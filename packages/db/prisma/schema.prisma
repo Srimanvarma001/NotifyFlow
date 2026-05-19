@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  fcmToken      String?
+  createdAt     DateTime       @default(now())
+  notifications Notification[]
+  preferences   UserPreference[]
+}
+
+model Notification {
+  id              String             @id @default(cuid())
+  userId          String
+  channel         String
+  title           String
+  body            String
+  status          String             @default("pending")
+  idempotencyKey  String             @unique
+  retryCount      Int                @default(0)
+  failureReason   String?
+  deliveredAt     DateTime?
+  createdAt       DateTime           @default(now())
+  user            User               @relation(fields: [userId], references: [id])
+
+  @@index([userId, status, createdAt])
+  @@index([status])
+}
+
+model UserPreference {
+  id        String   @id @default(cuid())
+  userId    String
+  channel   String
+  enabled   Boolean  @default(true)
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, channel])
+}
